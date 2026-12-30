@@ -1,49 +1,29 @@
-import { ref, watchEffect, computed, onMounted } from "vue";
+export type ThemeMode = "light" | "dark" | "system";
 
-const theme = ref<"light" | "dark">("light");
-const isHydrated = ref(false);
-
+/**
+ * Global theme state. Initialised on the client by `plugins/theme.client.ts`.
+ */
 export function useTheme() {
-  const isDark = computed(() => theme.value === "dark");
+  const mode = useState<ThemeMode>("theme-mode", () => "system");
+  const systemDark = useState<boolean>("theme-system-dark", () => false);
 
-  const toggleTheme = () => {
-    theme.value = theme.value === "light" ? "dark" : "light";
+  const isDark = computed(
+    () => mode.value === "dark" || (mode.value === "system" && systemDark.value),
+  );
+
+  const apply = () => {
+    if (import.meta.client) {
+      document.documentElement.classList.toggle("dark", isDark.value);
+    }
   };
 
-  const setTheme = (newTheme: "light" | "dark") => {
-    theme.value = newTheme;
+  const setTheme = (newMode: ThemeMode) => {
+    mode.value = newMode;
+    if (import.meta.client) localStorage.setItem("theme", newMode);
+    apply();
   };
 
-  onMounted(() => {
-    // Load saved theme from localStorage on client
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    if (savedTheme) {
-      theme.value = savedTheme;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      theme.value = "dark";
-    }
-    isHydrated.value = true;
-  });
+  const toggleTheme = () => setTheme(isDark.value ? "light" : "dark");
 
-  watchEffect(() => {
-    if (typeof window === "undefined") return;
-    
-    const html = document.documentElement;
-    if (theme.value === "dark") {
-      html.classList.add("dark");
-    } else {
-      html.classList.remove("dark");
-    }
-    
-    if (isHydrated.value) {
-      localStorage.setItem("theme", theme.value);
-    }
-  });
-
-  return {
-    theme,
-    isDark,
-    toggleTheme,
-    setTheme,
-  };
+  return { mode, theme: mode, isDark, systemDark, setTheme, toggleTheme, apply };
 }

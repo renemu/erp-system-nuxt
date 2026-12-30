@@ -1,84 +1,32 @@
 <script setup lang="ts">
-import { useHead } from "nuxt/app";
-import { useRoute } from "vue-router";
+import { ArrowLeft, Home } from "lucide-vue-next";
+
+definePageMeta({ layout: false });
+
 const route = useRoute();
-const slug = route.params.slug;
-useHead({
-  title: slug?.[0]?.toString().toUpperCase() + " - Page Not Found",
-  meta: [
-    {
-      name: "description",
-      content: "The page you're looking for doesn't exist" + slug?.[0],
-    },
-  ],
-});
+const router = useRouter();
+useHead({ title: "Page not found" });
 </script>
 
 <template>
-  <div
-    class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-4"
-  >
-    <div class="text-center">
-      <!-- Animated 404 Number -->
-      <div class="relative">
-        <h1
-          class="text-[150px] md:text-[200px] font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-purple-400 animate-pulse leading-none select-none"
-        >
-          404
-        </h1>
-        <div
-          class="absolute inset-0 text-[150px] md:text-[200px] font-black text-purple-500/20 blur-2xl leading-none select-none"
-        >
-          404
-        </div>
-      </div>
+  <div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-white px-4 dark:bg-gray-950">
+    <div class="pointer-events-none absolute left-1/2 top-1/3 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-500/20 blur-3xl" />
+    <div class="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_1px_1px,rgb(148_163_184/.35)_1px,transparent_0)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
 
-      <!-- Message -->
-      <div class="mt-4 space-y-3">
-        <h2 class="text-2xl md:text-3xl font-bold text-white">
-          Oops! Page Not Found
-        </h2>
-        <p class="text-gray-400 max-w-md mx-auto text-sm md:text-base">
-          The page you're looking for seems to have wandered off into the
-          digital void.
-        </p>
+    <div class="relative max-w-lg animate-slide-up text-center">
+      <UiLogo class="mb-10 inline-flex" />
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">Error 404</p>
+      <h1 class="mt-3 bg-gradient-to-br from-gray-900 to-gray-500 bg-clip-text text-[96px] font-extrabold leading-none tracking-tighter text-transparent dark:from-white dark:to-gray-500 sm:text-[140px]">
+        404
+      </h1>
+      <h2 class="mt-4 text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">Page not found</h2>
+      <p class="mt-3 text-gray-500 dark:text-gray-400">
+        Sorry, we couldn't find <code class="rounded-md bg-gray-100 px-1.5 py-0.5 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ route.path }}</code>. It may have been moved or is still under development.
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <UiButton variant="outline" size="lg" @click="router.back()"><ArrowLeft class="h-4 w-4" /> Go back</UiButton>
+        <UiButton size="lg" to="/"><Home class="h-4 w-4" /> Back to dashboard</UiButton>
       </div>
-
-      <!-- Decorative Elements -->
-      <div class="flex justify-center gap-2 my-8">
-        <span
-          class="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-          style="animation-delay: 0ms"
-        ></span>
-        <span
-          class="w-2 h-2 bg-pink-500 rounded-full animate-bounce"
-          style="animation-delay: 150ms"
-        ></span>
-        <span
-          class="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-          style="animation-delay: 300ms"
-        ></span>
-      </div>
-
-      <!-- Back Home Button -->
-      <NuxtLink
-        to="/"
-        class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-full hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z"
-            clip-rule="evenodd"
-          />
-        </svg>
-        Back to Home
-      </NuxtLink>
     </div>
   </div>
 </template>
