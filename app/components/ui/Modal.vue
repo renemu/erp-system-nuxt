@@ -102,7 +102,7 @@ const sizes: Record<Size, string> = {
             </div>
             <footer
               v-if="$slots.footer"
-              class="pb-safe flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50/70 px-5 py-4 dark:border-gray-800 dark:bg-gray-900/70 sm:flex-row sm:justify-end sm:px-6"
+              class="flex flex-col-reverse gap-2.5 border-t border-gray-100 bg-gray-50/70 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-gray-800 dark:bg-gray-900/70 sm:flex-row sm:justify-end sm:px-6 sm:py-4"
             >
               <slot name="footer" :close="close" />
             </footer>
