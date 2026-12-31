@@ -112,14 +112,26 @@ export const navigation: NavSection[] = [
 export const flatNavigation = navigation.flatMap((section) =>
   section.items.flatMap((item) =>
     item.children
-      ? item.children.map((c) => ({ name: c.name, path: c.path, group: item.name, icon: item.icon }))
-      : [{ name: item.name, path: item.path!, group: section.title, icon: item.icon }],
+      ? item.children.map((c) => ({
+          name: c.name,
+          path: c.path,
+          group: item.name,
+          icon: item.icon,
+        }))
+      : [
+          {
+            name: item.name,
+            path: item.path!,
+            group: section.title,
+            icon: item.icon,
+          },
+        ],
   ),
 );
 
 /** Mock signed-in user (replace with auth store later) */
 export const currentUser = {
-  name: "Rene Mulyadi",
+  name: "Renemu",
   email: "rene@erp-system.id",
   role: "Administrator",
   avatar: "",
